@@ -1,0 +1,1074 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Gestion E-Commerce — iPhone & PC</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+    .brand p { font-size: 0.75rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* Navigation Tabs (Desktop top, Mobile bottom bar) */
+    .tabs {
+      max-width: 1150px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1150px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      min-width: 0;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700; }
+    .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 4px 0 2px; word-break: break-word; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); }
+    .text-green { color: var(--success); }
+    .text-red { color: var(--danger); }
+    .text-orange { color: var(--warning); }
+
+    /* Inputs & Buttons (16px font prevents iOS Safari auto-zoom) */
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    .btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); min-height: 34px; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; min-height: 36px; }
+
+    /* Presets */
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .preset-btn:active { border-color: var(--primary); background: #f0fdfa; }
+    .preset-title { font-weight: 700; font-size: 0.82rem; color: var(--text); }
+    .preset-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    /* Moto pills */
+    .moto-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .pill {
+      padding: 7px 4px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+      text-align: center;
+    }
+    .pill:active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 480px; }
+    .table-compact { min-width: 100%; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-orange { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+
+    /* Report */
+    .report-preview {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: none;
+    }
+    .alert-warning { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; }
+    .alert-danger { background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; }
+
+    .week-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .week-bar select { width: auto; flex: 1; min-width: 210px; }
+
+    /* ==================== RESPONSIVE IPHONE / MOBILE ==================== */
+    @media (max-width: 768px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 14px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+
+      .brand h1 { font-size: 0.98rem; }
+      .brand p { display: none; }
+
+      /* Barre de navigation fixe en bas style application iPhone */
+      .tabs {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        z-index: 30;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+      .tab-btn {
+        flex-direction: column;
+        padding: 6px 4px;
+        font-size: 0.7rem;
+        border: none;
+        background: transparent;
+        gap: 2px;
+        border-radius: 8px;
+      }
+      .tab-btn span.tab-icon { font-size: 1.15rem; }
+      .tab-btn.active {
+        background: #f0fdfa;
+        color: var(--primary);
+      }
+
+      .kpi-value { font-size: 1.18rem; }
+      .card { padding: 14px; }
+      .week-bar { flex-direction: column; align-items: stretch; }
+      .week-bar select { width: 100%; }
+      .report-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    }
+
+    @media print {
+      header, .tabs, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .section { display: none !important; }
+      #tab-rapports { display: block !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .report-preview { border: 1px solid #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>📦 Gestion E-Commerce</h1>
+    <p>Shampoing Noircissant • Stock, Ventes & Rapports</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline btn-sm" onclick="exportBackup()">💾 Sauvegarder</button>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFile').click()">📂 Restaurer</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('dashboard', this)">
+    <span class="tab-icon">📊</span><span>Bilan</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('ventes', this)">
+    <span class="tab-icon">🛒</span><span>Ventes</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('stock', this)">
+    <span class="tab-icon">📦</span><span>Stock/Pub</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('rapports', this)">
+    <span class="tab-icon">📄</span><span>Rapport</span>
+  </button>
+</div>
+
+<div class="container">
+  <div id="stockAlert" class="alert"></div>
+
+  <!-- 1. TABLEAU DE BORD -->
+  <div id="tab-dashboard" class="section active">
+    <div class="week-bar">
+      <select id="dashWeekSelect" onchange="renderAll()"></select>
+      <div style="font-size:0.78rem; color:var(--muted);">
+        Cap scaling 20 000 F : <strong>20+ ventes</strong> & <strong>25+ stock</strong>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="kpi-label">Bénéfice Net</div>
+        <div class="kpi-value" id="kpiNetProfit">0 FCFA</div>
+        <div class="kpi-sub" id="kpiMarginInfo">Marge : 0%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Flacons Vendus</div>
+        <div class="kpi-value" id="kpiUnitsSold">0</div>
+        <div class="kpi-sub" id="kpiOrdersCount">0 cmd</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Stock Restant</div>
+        <div class="kpi-value" id="kpiStock">0</div>
+        <div class="kpi-sub" id="kpiStockValue">Valeur : 0 F</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Moyenne Moto</div>
+        <div class="kpi-value" id="kpiAvgMoto">0 FCFA</div>
+        <div class="kpi-sub" id="kpiTotalMoto">Total : 0 F</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>📈 Détail financier (Semaine)</h2>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <tbody>
+              <tr><td>Chiffre d'affaires</td><td style="text-align:right; font-weight:700;" id="finRevenue">0 FCFA</td></tr>
+              <tr><td>Coût stock vendu</td><td style="text-align:right;" id="finCogs">- 0 FCFA</td></tr>
+              <tr><td>Frais moto taxi</td><td style="text-align:right;" id="finMoto">- 0 FCFA</td></tr>
+              <tr><td>Budget Pub (Boost)</td><td style="text-align:right;" id="finAds">- 0 FCFA</td></tr>
+              <tr style="background:#f8fafc;">
+                <td><strong>Bénéfice Net Réel</strong></td>
+                <td style="text-align:right; font-weight:800;" id="finNet">0 FCFA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📅 Historique par semaine</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semaine</th>
+                <th>Qté</th>
+                <th>CA</th>
+                <th>Moto</th>
+                <th>Pub</th>
+                <th>Net</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. VENTES & MOTO -->
+  <div id="tab-ventes" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>➕ Nouvelle vente</h2>
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="applyPreset(1, 6500, 1500)">
+            <div class="preset-title">1 Flacon Livré</div>
+            <div class="preset-desc">6 500 F • Moto 1 500</div>
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset(2, 10000, 1500)">
+            <div class="preset-title">Pack 2 Flacons</div>
+            <div class="preset-desc">10 000 F • Moto 1 500</div>
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset(1, 5000, 1000)">
+            <div class="preset-title">1 Flacon Proche</div>
+            <div class="preset-desc">5 000 F • Moto 1 000</div>
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset(1, 6500, 2000)">
+            <div class="preset-title">Zone Éloignée</div>
+            <div class="preset-desc">6 500 F • Moto 2 000</div>
+          </button>
+        </div>
+
+        <form id="saleForm" onsubmit="addSale(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date de vente</label>
+              <input type="date" id="saleDate" required>
+            </div>
+            <div class="form-group">
+              <label>Quantité (flacons)</label>
+              <input type="number" id="saleQty" inputmode="numeric" min="1" value="1" required oninput="updateLiveMargin()">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Montant encaissé (FCFA)</label>
+              <input type="number" id="salePrice" inputmode="numeric" min="0" step="100" value="6500" required oninput="updateLiveMargin()">
+            </div>
+            <div class="form-group">
+              <label>Frais Moto (Max 2 000 F)</label>
+              <input type="number" id="saleMoto" inputmode="numeric" min="0" max="2000" step="100" value="1500" required oninput="updateLiveMargin()">
+              <div class="moto-pills">
+                <span class="pill" onclick="setMoto(0)">0 F</span>
+                <span class="pill" onclick="setMoto(1000)">1 000</span>
+                <span class="pill" onclick="setMoto(1500)">1 500</span>
+                <span class="pill" onclick="setMoto(2000)">2 000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Client / Quartier (optionnel)</label>
+            <input type="text" id="saleClient" placeholder="Ex: Marc - Akwa">
+          </div>
+
+          <div id="liveMarginPreview" style="padding:10px; background:#f8fafc; border-radius:8px; font-size:0.84rem; margin-bottom:12px;">
+            Marge brute : <strong>3 000 FCFA</strong>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">✅ Valider la vente</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>📋 Ventes enregistrées</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Qté</th>
+                <th>Prix</th>
+                <th>Moto</th>
+                <th>Marge</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. STOCK & PUB -->
+  <div id="tab-stock" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>📥 Ajouter du stock</h2>
+        <form onsubmit="addStockEntry(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date d'achat</label>
+              <input type="date" id="stockDate" required>
+            </div>
+            <div class="form-group">
+              <label>Nombre de flacons</label>
+              <input type="number" id="stockQty" inputmode="numeric" min="1" value="20" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Prix d'achat unitaire (FCFA)</label>
+            <input type="number" id="stockUnitCost" inputmode="numeric" min="0" step="100" value="2000" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">➕ Enregistrer le stock</button>
+        </form>
+
+        <h3 style="font-size:0.9rem; margin:18px 0 8px;">Achats de stock</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Qté</th><th>Unit.</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody id="stockHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📣 Budget Publicité (Boost)</h2>
+        <form onsubmit="addAdSpend(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date du boost</label>
+              <input type="date" id="adDate" required>
+            </div>
+            <div class="form-group">
+              <label>Montant (FCFA)</label>
+              <input type="number" id="adAmount" inputmode="numeric" min="0" step="500" value="10000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Note / Coût par conversation</label>
+            <input type="text" id="adNote" placeholder="Ex: Boost sem. 1 - 0,08$">
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;">📣 Enregistrer la pub</button>
+        </form>
+
+        <h3 style="font-size:0.9rem; margin:18px 0 8px;">Dépenses pub</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Sem.</th><th>Montant</th><th>Note</th><th></th></tr>
+            </thead>
+            <tbody id="adsHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RAPPORT HEBDOMADAIRE -->
+  <div id="tab-rapports" class="section">
+    <div class="card">
+      <div class="no-print week-bar">
+        <select id="reportWeekSelect" onchange="generateReport()"></select>
+        <div class="report-actions" style="display:flex; gap:8px;">
+          <button class="btn btn-primary" onclick="copyReport()">📋 Copier WhatsApp</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ PDF / Imprimer</button>
+        </div>
+      </div>
+
+      <h2>📄 Bilan Hebdomadaire</h2>
+      <div id="reportOutput" class="report-preview"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'ecom_shampoing_data_v2';
+
+  let appData = {
+    unitCostDefault: 2000,
+    sales: [],
+    stockLogs: [],
+    ads: []
+  };
+
+  function loadData() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        appData = JSON.parse(saved);
+      } catch (e) {
+        console.error('Erreur chargement', e);
+      }
+    } else {
+      appData.stockLogs.push({ id: Date.now(), date: getTodayStr(), qty: 20, unitCost: 2000 });
+      saveData();
+    }
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+
+  function getTodayStr() {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  function formatFCFA(num) {
+    return Math.round(num).toLocaleString('fr-FR') + ' FCFA';
+  }
+
+  function getWeekInfo(dateStr) {
+    const d = new Date(dateStr + 'T12:00:00');
+    const day = d.getDay();
+    const diffToMonday = d.getDate() - day + (day === 0 ? -6 : 1);
+    const monday = new Date(d.setDate(diffToMonday));
+    const sunday = new Date(monday);
+    sunday.setDate(monday.getDate() + 6);
+
+    const tempDate = new Date(monday.getTime());
+    tempDate.setHours(0, 0, 0, 0);
+    tempDate.setDate(tempDate.getDate() + 3 - (tempDate.getDay() + 6) % 7);
+    const week1 = new Date(tempDate.getFullYear(), 0, 4);
+    const weekNum = 1 + Math.round(((tempDate.getTime() - week1.getTime()) / 86400000 - 3 + (week1.getDay() + 6) % 7) / 7);
+
+    const key = `${tempDate.getFullYear()}-S${String(weekNum).padStart(2, '0')}`;
+    const fmt = (dt) => dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+    const label = `Semaine ${weekNum} (${fmt(monday)} au ${fmt(sunday)})`;
+
+    return { key, label };
+  }
+
+  function getAllWeeks() {
+    const map = new Map();
+    const currentWeek = getWeekInfo(getTodayStr());
+    map.set(currentWeek.key, currentWeek);
+
+    appData.sales.forEach(s => {
+      const w = getWeekInfo(s.date);
+      map.set(w.key, w);
+    });
+    appData.ads.forEach(a => {
+      const w = getWeekInfo(a.date);
+      map.set(w.key, w);
+    });
+
+    return Array.from(map.values()).sort((a, b) => b.key.localeCompare(a.key));
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tabId === 'rapports') generateReport();
+  }
+
+  function getCurrentStock() {
+    const totalIn = appData.stockLogs.reduce((sum, item) => sum + Number(item.qty), 0);
+    const totalOut = appData.sales.reduce((sum, item) => sum + Number(item.qty), 0);
+    return totalIn - totalOut;
+  }
+
+  function getAverageUnitCost() {
+    if (appData.stockLogs.length === 0) return appData.unitCostDefault;
+    const totalQty = appData.stockLogs.reduce((s, i) => s + Number(i.qty), 0);
+    const totalCost = appData.stockLogs.reduce((s, i) => s + (Number(i.qty) * Number(i.unitCost)), 0);
+    return totalQty > 0 ? Math.round(totalCost / totalQty) : appData.unitCostDefault;
+  }
+
+  function getWeekStats(weekKey) {
+    const sales = appData.sales.filter(s => getWeekInfo(s.date).key === weekKey);
+    const ads = appData.ads.filter(a => getWeekInfo(a.date).key === weekKey);
+
+    const ordersCount = sales.length;
+    const unitsSold = sales.reduce((s, i) => s + Number(i.qty), 0);
+    const revenue = sales.reduce((s, i) => s + Number(i.price), 0);
+    const cogs = sales.reduce((s, i) => s + (Number(i.qty) * Number(i.unitCost || 2000)), 0);
+    const motoTotal = sales.reduce((s, i) => s + Number(i.moto), 0);
+    const adsTotal = ads.reduce((s, i) => s + Number(i.amount), 0);
+
+    const grossProfit = revenue - cogs - motoTotal;
+    const netProfit = grossProfit - adsTotal;
+
+    const deliveredOrders = sales.filter(s => Number(s.moto) > 0).length;
+    const avgMoto = deliveredOrders > 0 ? Math.round(motoTotal / deliveredOrders) : 0;
+
+    const moto1000 = sales.filter(s => Number(s.moto) > 0 && Number(s.moto) <= 1000).length;
+    const moto1500 = sales.filter(s => Number(s.moto) > 1000 && Number(s.moto) <= 1500).length;
+    const moto2000 = sales.filter(s => Number(s.moto) > 1500).length;
+
+    const packsCount = sales.filter(s => Number(s.qty) >= 2).length;
+    const lowMarginSales = sales.filter(s => {
+      const m = Number(s.price) - (Number(s.qty) * Number(s.unitCost || 2000)) - Number(s.moto);
+      return m < 2000;
+    }).length;
+
+    return {
+      sales, ads, ordersCount, unitsSold, revenue, cogs,
+      motoTotal, adsTotal, grossProfit, netProfit, avgMoto,
+      deliveredOrders, moto1000, moto1500, moto2000, packsCount, lowMarginSales
+    };
+  }
+
+  function applyPreset(qty, price, moto) {
+    document.getElementById('saleQty').value = qty;
+    document.getElementById('salePrice').value = price;
+    document.getElementById('saleMoto').value = moto;
+    updateLiveMargin();
+  }
+
+  function setMoto(amount) {
+    document.getElementById('saleMoto').value = amount;
+    updateLiveMargin();
+  }
+
+  function updateLiveMargin() {
+    const qty = Number(document.getElementById('saleQty').value) || 0;
+    const price = Number(document.getElementById('salePrice').value) || 0;
+    let moto = Number(document.getElementById('saleMoto').value) || 0;
+    if (moto > 2000) {
+      moto = 2000;
+      document.getElementById('saleMoto').value = 2000;
+    }
+    const unitCost = getAverageUnitCost();
+    const margin = price - (qty * unitCost) - moto;
+
+    const el = document.getElementById('liveMarginPreview');
+    let badge = '';
+    if (margin >= 2500) {
+      badge = `<span class="badge badge-green">Rentable</span>`;
+    } else if (margin >= 1500) {
+      badge = `<span class="badge badge-orange">Serrée</span>`;
+    } else {
+      badge = `<span class="badge badge-red">Faible !</span>`;
+    }
+    el.innerHTML = `Marge brute : <strong>${formatFCFA(margin)}</strong> ${badge}`;
+  }
+
+  function addSale(e) {
+    e.preventDefault();
+    const qty = Number(document.getElementById('saleQty').value);
+    const moto = Math.min(2000, Math.max(0, Number(document.getElementById('saleMoto').value)));
+    const currentStock = getCurrentStock();
+
+    if (qty > currentStock) {
+      if (!confirm(`Stock actuel : ${currentStock} flacon(s). Enregistrer quand même cette vente de ${qty} flacon(s) ?`)) {
+        return;
+      }
+    }
+
+    const sale = {
+      id: Date.now(),
+      date: document.getElementById('saleDate').value,
+      qty: qty,
+      price: Number(document.getElementById('salePrice').value),
+      moto: moto,
+      unitCost: getAverageUnitCost(),
+      client: document.getElementById('saleClient').value.trim() || 'Client'
+    };
+
+    appData.sales.unshift(sale);
+    saveData();
+    document.getElementById('saleClient').value = '';
+    renderAll();
+    alert('✅ Vente enregistrée !');
+  }
+
+  function deleteSale(id) {
+    if (!confirm('Supprimer cette vente ?')) return;
+    appData.sales = appData.sales.filter(s => s.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function addStockEntry(e) {
+    e.preventDefault();
+    const entry = {
+      id: Date.now(),
+      date: document.getElementById('stockDate').value,
+      qty: Number(document.getElementById('stockQty').value),
+      unitCost: Number(document.getElementById('stockUnitCost').value)
+    };
+    appData.stockLogs.unshift(entry);
+    saveData();
+    renderAll();
+    alert('✅ Stock mis à jour !');
+  }
+
+  function deleteStockEntry(id) {
+    if (!confirm('Supprimer cette entrée de stock ?')) return;
+    appData.stockLogs = appData.stockLogs.filter(s => s.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function addAdSpend(e) {
+    e.preventDefault();
+    const ad = {
+      id: Date.now(),
+      date: document.getElementById('adDate').value,
+      amount: Number(document.getElementById('adAmount').value),
+      note: document.getElementById('adNote').value.trim() || 'Boost'
+    };
+    appData.ads.unshift(ad);
+    saveData();
+    document.getElementById('adNote').value = '';
+    renderAll();
+    alert('✅ Dépense pub enregistrée !');
+  }
+
+  function deleteAdSpend(id) {
+    if (!confirm('Supprimer cette dépense pub ?')) return;
+    appData.ads = appData.ads.filter(a => a.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function populateWeekSelectors() {
+    const weeks = getAllWeeks();
+    const dashSel = document.getElementById('dashWeekSelect');
+    const repSel = document.getElementById('reportWeekSelect');
+    const prevDash = dashSel.value;
+    const prevRep = repSel.value;
+
+    const optionsHtml = weeks.map(w => `<option value="${w.key}">${w.label}</option>`).join('');
+    dashSel.innerHTML = optionsHtml;
+    repSel.innerHTML = optionsHtml;
+
+    if (prevDash && weeks.some(w => w.key === prevDash)) dashSel.value = prevDash;
+    if (prevRep && weeks.some(w => w.key === prevRep)) repSel.value = prevRep;
+  }
+
+  function renderAll() {
+    populateWeekSelectors();
+    const selectedWeek = document.getElementById('dashWeekSelect').value;
+    const stats = getWeekStats(selectedWeek);
+    const stock = getCurrentStock();
+    const avgCost = getAverageUnitCost();
+
+    const alertBox = document.getElementById('stockAlert');
+    if (stock <= 5) {
+      alertBox.className = 'alert alert-danger';
+      alertBox.style.display = 'block';
+      alertBox.innerHTML = `🚨 <strong>Stock Critique (${stock} flacons) :</strong> Réapprovisionne-toi vite chez ton fournisseur.`;
+    } else if (stock <= 12) {
+      alertBox.className = 'alert alert-warning';
+      alertBox.style.display = 'block';
+      alertBox.innerHTML = `⚠️ <strong>Stock bas (${stock} flacons) :</strong> Prévois une commande de 15 à 20 flacons.`;
+    } else {
+      alertBox.style.display = 'none';
+    }
+
+    const netEl = document.getElementById('kpiNetProfit');
+    netEl.textContent = formatFCFA(stats.netProfit);
+    netEl.className = 'kpi-value ' + (stats.netProfit >= 0 ? 'text-green' : 'text-red');
+
+    const marginPct = stats.revenue > 0 ? Math.round((stats.netProfit / stats.revenue) * 100) : 0;
+    document.getElementById('kpiMarginInfo').textContent = `Marge : ${marginPct}% du CA`;
+
+    document.getElementById('kpiUnitsSold').textContent = `${stats.unitsSold} flacon(s)`;
+    document.getElementById('kpiOrdersCount').textContent = `${stats.ordersCount} cmd • ${stats.packsCount} pack(s)`;
+
+    document.getElementById('kpiStock').textContent = `${stock} flacons`;
+    document.getElementById('kpiStockValue').textContent = `Valeur : ${formatFCFA(stock * avgCost)}`;
+
+    document.getElementById('kpiAvgMoto').textContent = formatFCFA(stats.avgMoto);
+    document.getElementById('kpiTotalMoto').textContent = `Total : ${formatFCFA(stats.motoTotal)}`;
+
+    document.getElementById('finRevenue').textContent = formatFCFA(stats.revenue);
+    document.getElementById('finCogs').textContent = '- ' + formatFCFA(stats.cogs);
+    document.getElementById('finMoto').textContent = '- ' + formatFCFA(stats.motoTotal);
+    document.getElementById('finAds').textContent = '- ' + formatFCFA(stats.adsTotal);
+    const finNetEl = document.getElementById('finNet');
+    finNetEl.textContent = formatFCFA(stats.netProfit);
+    finNetEl.className = stats.netProfit >= 0 ? 'text-green' : 'text-red';
+
+    const weeks = getAllWeeks();
+    document.getElementById('weeklyHistoryBody').innerHTML = weeks.map(w => {
+      const ws = getWeekStats(w.key);
+      return `
+        <tr>
+          <td><strong>${w.key}</strong></td>
+          <td>${ws.unitsSold}</td>
+          <td>${formatFCFA(ws.revenue)}</td>
+          <td>${formatFCFA(ws.motoTotal)}</td>
+          <td>${formatFCFA(ws.adsTotal)}</td>
+          <td style="font-weight:700;" class="${ws.netProfit >= 0 ? 'text-green' : 'text-red'}">${formatFCFA(ws.netProfit)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('salesTableBody').innerHTML = appData.sales.length === 0
+      ? '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Aucune vente</td></tr>'
+      : appData.sales.map(s => {
+          const margin = s.price - (s.qty * (s.unitCost || 2000)) - s.moto;
+          const badgeClass = margin >= 2500 ? 'badge-green' : (margin >= 1500 ? 'badge-orange' : 'badge-red');
+          return `
+            <tr>
+              <td>${s.date.slice(5)}</td>
+              <td>${s.client}</td>
+              <td><strong>${s.qty}</strong></td>
+              <td>${s.price} F</td>
+              <td>${s.moto} F</td>
+              <td><span class="badge ${badgeClass}">${margin} F</span></td>
+              <td><button class="btn btn-danger" onclick="deleteSale(${s.id})">✕</button></td>
+            </tr>
+          `;
+        }).join('');
+
+    document.getElementById('stockHistoryBody').innerHTML = appData.stockLogs.map(st => `
+      <tr>
+        <td>${st.date.slice(5)}</td>
+        <td>+${st.qty}</td>
+        <td>${st.unitCost} F</td>
+        <td>${formatFCFA(st.qty * st.unitCost)}</td>
+        <td><button class="btn btn-danger" onclick="deleteStockEntry(${st.id})">✕</button></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('adsHistoryBody').innerHTML = appData.ads.length === 0
+      ? '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Aucune dépense pub</td></tr>'
+      : appData.ads.map(a => `
+          <tr>
+            <td>${a.date.slice(5)}</td>
+            <td>${getWeekInfo(a.date).key.split('-')[1]}</td>
+            <td><strong>${formatFCFA(a.amount)}</strong></td>
+            <td>${a.note}</td>
+            <td><button class="btn btn-danger" onclick="deleteAdSpend(${a.id})">✕</button></td>
+          </tr>
+        `).join('');
+
+    updateLiveMargin();
+    generateReport();
+  }
+
+  function generateReport() {
+    const weekKey = document.getElementById('reportWeekSelect').value;
+    if (!weekKey) return;
+    const weekObj = getAllWeeks().find(w => w.key === weekKey) || getWeekInfo(getTodayStr());
+    const st = getWeekStats(weekKey);
+    const currentStock = getCurrentStock();
+
+    const cpa = st.ordersCount > 0 ? Math.round(st.adsTotal / st.ordersCount) : 0;
+    const avgBasket = st.ordersCount > 0 ? Math.round(st.revenue / st.ordersCount) : 0;
+    const netPerUnit = st.unitsSold > 0 ? Math.round(st.netProfit / st.unitsSold) : 0;
+
+    let conseils = [];
+    if (st.unitsSold >= 20 && currentStock >= 25 && st.netProfit > 0) {
+      conseils.push("✅ FEU VERT SCALING : 20+ ventes et 25+ stock atteints. Tu peux passer le boost à 15 000 - 20 000 F.");
+    } else {
+      if (st.unitsSold < 20) conseils.push(`• Volume : ${st.unitsSold}/20 flacons vendus avant de doubler la pub.`);
+      if (currentStock < 25) conseils.push(`• Stock : ${currentStock} flacons restants (vise 25+ avant de monter le boost).`);
+    }
+
+    if (st.avgMoto > 1500) {
+      conseils.push(`• Transport : Moyenne moto élevée (${formatFCFA(st.avgMoto)}). Groupe les livraisons par zone.`);
+    } else if (st.deliveredOrders > 0) {
+      conseils.push(`• Transport maîtrisé : Moyenne de ${formatFCFA(st.avgMoto)} / course.`);
+    }
+
+    if (st.lowMarginSales > 0) {
+      conseils.push(`• Remises : ${st.lowMarginSales} vente(s) sous 2 000 F de marge brute. Pousse le pack de 2 à 10 000 F.`);
+    }
+
+    const reportText = `📊 RAPPORT HEBDOMADAIRE E-COMMERCE
+${weekObj.label} (${weekObj.key})
+Produit : Shampoing Noircissant
+----------------------------------------
+1. VENTES & STOCK
+• Commandes : ${st.ordersCount} (dont ${st.packsCount} pack(s) de 2+)
+• Flacons vendus : ${st.unitsSold}
+• Panier moyen : ${formatFCFA(avgBasket)}
+• Stock restant : ${currentStock} flacon(s)
+
+2. TRANSPORT MOTO TAXI
+• Courses : ${st.deliveredOrders} (1000F: ${st.moto1000} | 1500F: ${st.moto1500} | 2000F: ${st.moto2000})
+• Coût moyen moto : ${formatFCFA(st.avgMoto)}
+
+3. BILAN FINANCIER
+• CA encaissé :      ${formatFCFA(st.revenue)}
+• Stock vendu :    - ${formatFCFA(st.cogs)}
+• Moto taxi :      - ${formatFCFA(st.motoTotal)}
+• Pub (Boost) :    - ${formatFCFA(st.adsTotal)}
+----------------------------------------
+💰 BÉNÉFICE NET :   ${formatFCFA(st.netProfit)}
+----------------------------------------
+• Net / flacon : ${formatFCFA(netPerUnit)}
+• Coût pub / cmd : ${formatFCFA(cpa)}
+
+4. PLAN D'ACTION
+${conseils.join('\n')}`;
+
+    document.getElementById('reportOutput').textContent = reportText;
+  }
+
+  function copyReport() {
+    const text = document.getElementById('reportOutput').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('✅ Rapport copié ! Colle-le dans WhatsApp ou Notes.');
+    });
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sauvegarde_ecommerce_${getTodayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported.sales && imported.stockLogs && imported.ads) {
+          appData = imported;
+          saveData();
+          renderAll();
+          alert('✅ Sauvegarde restaurée !');
+        } else {
+          alert('❌ Fichier invalide.');
+        }
+      } catch (err) {
+        alert('❌ Erreur de lecture.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  window.onload = function() {
+    const today = getTodayStr();
+    document.getElementById('saleDate').value = today;
+    document.getElementById('stockDate').value = today;
+    document.getElementById('adDate').value = today;
+    loadData();
+    renderAll();
+  };
+</script>
+
+</body>
+</html>
+
+```
